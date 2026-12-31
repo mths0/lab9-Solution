@@ -13,7 +13,7 @@ CREATE TABLE products
 (
     id          INT AUTO_INCREMENT PRIMARY KEY,
     name        VARCHAR(255) NOT NULL,
-    price       DOUBLE       NOT NULL,
+    price       DECIMAL       NOT NULL,
     category_id INT          NOT NULL,
     created_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 
@@ -47,7 +47,7 @@ CREATE TABLE users
     password   CHAR(255)    NOT NULL,
     email      VARCHAR(255) NOT NULL UNIQUE,
     role       VARCHAR(10) CHECK ( role = 'customer' OR role = 'admin'),
-    balance    DOUBLE    DEFAULT 0,
+    balance    DECIMAL    DEFAULT 0,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 

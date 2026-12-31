@@ -36,7 +36,8 @@ CREATE TABLE merchant_stocks
     created_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 
     FOREIGN KEY (merchant_id) REFERENCES merchants (id),
-    FOREIGN KEY (product_id) REFERENCES products (id)
+    FOREIGN KEY (product_id) REFERENCES products (id),
+    CONSTRAINT UNIQUE (merchant_id, product_id)
 );
 
 CREATE TABLE users
